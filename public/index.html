@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CreaseIQ — Cricket Analytics Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <rect x="6" y="4" width="20" height="24" rx="4" stroke="currentColor" stroke-width="2" opacity="0.45"/>
+            <line x1="12" y1="8" x2="12" y2="24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="16" y1="7" x2="16" y2="24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="20" y1="8" x2="20" y2="24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="23" cy="9" r="3.5" fill="#f59e0b"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Crease<span>IQ</span></div>
+          <div class="brand-sub">Cricket Analytics</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary Navigation">
+        <button class="nav-item active" data-view="overview">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="players">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Players &amp; Form</span>
+        </button>
+        <button class="nav-item" data-view="compare">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 3h5v5"/><path d="M8 21H3v-5"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M21 16v5h-5"/><path d="M3 8V3h5"/></svg>
+          <span>Head-to-Head</span>
+        </button>
+        <button class="nav-item" data-view="matchups">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span>Matchup Lab</span>
+        </button>
+        <button class="nav-item" data-view="manage">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+          <span>Data Studio</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="db-pill" id="dbStatusPill">
+          <span class="dot"></span>
+          <span>SQLite Connected</span>
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Toggle light/dark theme">
+          <span id="themeIcon">☀</span>
+          <span id="themeLabel">Light mode</span>
+        </button>
+        <p class="seed-note">Sample analytics dataset stored locally in SQLite. Editable via Data Studio &amp; REST API.</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Overview</h1>
+            <p class="page-subtitle" id="pageSubtitle">International cricket performance intelligence &amp; trends</p>
+          </div>
+        </div>
+        <div class="global-filters" id="globalFilters">
+          <div class="segmented" role="group" aria-label="Format Filter" id="formatFilter">
+            <button class="seg-btn active" data-format="ALL">All</button>
+            <button class="seg-btn" data-format="Test">Test</button>
+            <button class="seg-btn" data-format="ODI">ODI</button>
+            <button class="seg-btn" data-format="T20I">T20I</button>
+          </div>
+          <select id="seasonFilter" class="select-control" aria-label="Season Filter">
+            <option value="ALL">All Seasons</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="content" id="viewContainer">
+        <div class="loading-state">Loading cricket analytics from SQLite…</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Tooltip for SVG Charts -->
+  <div id="chartTooltip" class="chart-tooltip" hidden></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
